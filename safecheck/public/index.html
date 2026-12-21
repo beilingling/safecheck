@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安心查">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/icon-192.png"><link rel="stylesheet" href="/style.css">
+<title>安心查 · SafeCheck</title>
+</head>
+<body><main class="shell">
+<header><div class="brand"><span class="logo">✓</span><span>安心查 <small>SafeCheck</small></span></div><button id="language" class="lang" aria-label="Change language">English</button></header>
+<section id="home">
+<div class="hero"><div class="hero-icon" aria-hidden="true">✓</div><h1 data-i="headline">不确定？先查一下。</h1><p data-i="intro">收到可疑短信、邮件或链接？先别点击，我们帮您看看。</p></div>
+<div class="actions">
+<button id="photo" class="card primary"><span class="glyph">▣</span><span><strong data-i="photo">拍照检查</strong><small data-i="photoSub">拍摄可疑信件或屏幕</small></span><span aria-hidden="true">›</span></button>
+<button id="upload" class="card"><span class="glyph">▧</span><span><strong data-i="upload">上传截图</strong><small data-i="uploadSub">选择手机里的截图</small></span><span aria-hidden="true">›</span></button>
+<button id="paste" class="card"><span class="glyph">≡</span><span><strong data-i="paste">检查短信或链接</strong><small data-i="pasteSub">复制文字到这里，不打开链接</small></span><span aria-hidden="true">›</span></button></div>
+<button id="emergency" class="emergency" data-i="emergency">我可能已经被骗了</button>
+<button id="example" class="quiet" data-i="example">试试看（示例）</button>
+</section>
+<section id="check" hidden><button class="back" data-back data-i="back">‹ 返回首页</button><h1 data-i="checkTitle">检查可疑内容</h1><p id="inputHint"></p><div id="photoPreview" hidden><img id="preview" alt=""><button id="remove" data-i="remove" class="quiet">移除图片</button></div>
+<label for="message" data-i="messageLabel">可疑内容（可选补充）</label><textarea id="message" rows="5" maxlength="5000" data-placeholder="placeholder"></textarea>
+<div class="privacy" data-i="privacy">请先裁掉或遮盖身份证号、银行卡号、密码和验证码。检查时，您选择的内容会发送到 AI 服务进行分析。</div>
+<div id="codeArea"><label for="access" data-i="code">家庭访问码</label><input id="access" type="password" autocomplete="off" maxlength="120" data-placeholder="codePlaceholder"><small data-i="codeNote">由家人设置，仅本设备记住访问码。</small></div>
+<button id="submit" class="main-button" data-i="submit">开始检查</button><p id="status" role="status"></p>
+</section>
+<section id="result" hidden><button class="back" data-back data-i="back">‹ 返回首页</button><div id="verdict" class="verdict"><span class="tag" id="risk"></span><h1 id="summary"></h1><p id="exampleBadge" hidden data-i="sample">这是演示示例，不是实际检查结果。</p></div><h2 data-i="why">为什么要小心？</h2><ul id="reasons"></ul><h2 data-i="next">接下来怎么做？</h2><ol id="steps"></ol><div class="privacy" data-i="limit">AI 判断可能出错。不要通过原消息中的链接、号码或二维码核实；请使用自己找到的官方渠道。</div><button class="main-button" id="listen" data-i="listen">🔊 朗读结果</button><button class="secondary" id="share" data-i="share">与家人分享结果</button><p id="shareStatus" role="status"></p></section>
+<section id="help" hidden><button class="back" data-back data-i="back">‹ 返回首页</button><h1 data-i="helpTitle">先别慌，我们一步一步来。</h1><div class="help-card"><h2 data-i="money">如果您已转账或透露银行卡资料</h2><p data-i="moneyText">立即使用银行卡背面的号码或银行官方应用联系银行，要求阻止交易、冻结账户或卡片。</p></div><div class="help-card"><h2 data-i="password">如果您已透露密码或验证码</h2><p data-i="passwordText">使用官方应用或网站修改密码，退出其他设备，并联系有关服务机构。不要再联系可疑发件人。</p></div><div class="help-card"><h2 data-i="report">举报及帮助</h2><p data-i="reportText">保留截图和交易记录。您可以通过 Scamwatch 举报。如需中文口译，请拨打 131 450 并要求联系 1300 302 502。</p><a href="https://www.scamwatch.gov.au/stop-check-protect/in-your-language-scam-information/simplified-chinese" target="_blank" rel="noopener noreferrer" data-i="official">查看官方中文防骗指南 ↗</a></div><p data-i="danger">如有人身危险，请立即拨打 000。</p><button class="secondary" id="shareHelp" data-i="askFamily">联系家人协助</button></section>
+<footer><span class="shield">◎</span> <span data-i="footer">先停一停 · 再核实 · 保护自己</span></footer>
+<input type="file" accept="image/*" capture="environment" id="camera" hidden><input type="file" accept="image/*" id="file" hidden>
+</main><script src="/app.js" defer></script></body></html>
