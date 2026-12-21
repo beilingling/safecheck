@@ -33,6 +33,9 @@ def assess(data, code):
     key = os.environ.get("OPENAI_API_KEY", "")
     secret = os.environ.get("FAMILY_ACCESS_CODE", "")
     if not key or len(secret)<16:
+        print("SafeCheck configuration: API key present:", bool(key),
+              "Family code present:", bool(secret),
+              "Family code length valid:", len(secret)>=16, flush=True)
         return 503, {"error":"not_configured"}
     if not isinstance(code,str) or not hmac.compare_digest(code.encode(),secret.encode()):
         return 401, {"error":"unauthorized"}
@@ -65,7 +68,11 @@ def assess(data, code):
         v=json.loads(output)
         if v.get("risk") not in RISK or not isinstance(v.get("summary"),str) or not isinstance(v.get("reasons"),list) or not all(isinstance(x,str) for x in v["reasons"]): raise ValueError
         return 200,{"risk":v["risk"],"summary":clean(v["summary"],230),"reasons":[clean(s,220) for s in v["reasons"][:3]],"steps":STEPS[lang]}
-    except (urllib.error.URLError,TimeoutError,ValueError,TypeError,KeyError):
+    except urllib.error.HTTPError as e:
+        print("SafeCheck OpenAI request failed: HTTP", e.code, flush=True)
+        return 502,{"error":"assessment_unavailable"}
+    except (urllib.error.URLError,TimeoutError,ValueError,TypeError,KeyError) as e:
+        print("SafeCheck assessment failed:", type(e).__name__, flush=True)
         return 502,{"error":"assessment_unavailable"}
 
 class handler(BaseHTTPRequestHandler):

@@ -20,7 +20,7 @@
 <section id="check" hidden><button class="back" data-back data-i="back">‹ 返回首页</button><h1 data-i="checkTitle">检查可疑内容</h1><p id="inputHint"></p><div id="photoPreview" hidden><img id="preview" alt=""><button id="remove" data-i="remove" class="quiet">移除图片</button></div>
 <label for="message" data-i="messageLabel">可疑内容（可选补充）</label><textarea id="message" rows="5" maxlength="5000" data-placeholder="placeholder"></textarea>
 <div class="privacy" data-i="privacy">请先裁掉或遮盖身份证号、银行卡号、密码和验证码。检查时，您选择的内容会发送到 AI 服务进行分析。</div>
-<div id="codeArea"><label for="access" data-i="code">家庭访问码</label><input id="access" type="password" autocomplete="off" maxlength="120" data-placeholder="codePlaceholder"><small data-i="codeNote">由家人设置，仅本设备记住访问码。</small></div>
+<div id="setupArea" hidden><p data-i="setupHint">此设备尚未设置。请家人帮您完成一次设置。</p><button type="button" class="secondary" id="setupDevice" data-i="setup">由家人设置设备</button></div>
 <button id="submit" class="main-button" data-i="submit">开始检查</button><p id="status" role="status"></p>
 </section>
 <section id="result" hidden><button class="back" data-back data-i="back">‹ 返回首页</button><div id="verdict" class="verdict"><span class="tag" id="risk"></span><h1 id="summary"></h1><p id="exampleBadge" hidden data-i="sample">这是演示示例，不是实际检查结果。</p></div><h2 data-i="why">为什么要小心？</h2><ul id="reasons"></ul><h2 data-i="next">接下来怎么做？</h2><ol id="steps"></ol><div class="privacy" data-i="limit">AI 判断可能出错。不要通过原消息中的链接、号码或二维码核实；请使用自己找到的官方渠道。</div><button class="main-button" id="listen" data-i="listen">🔊 朗读结果</button><button class="secondary" id="share" data-i="share">与家人分享结果</button><p id="shareStatus" role="status"></p></section>

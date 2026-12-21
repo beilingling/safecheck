@@ -8,13 +8,13 @@ From this folder, run `python3 local_server.py` and open http://127.0.0.1:8000. 
 - FAMILY_ACCESS_CODE: a random secret of at least 16 characters; generate with `python3 -c "import secrets; print(secrets.token_urlsafe(24))"`.
 - OPENAI_MODEL: optional; default gpt-6.1-terra (verify availability in your account).
 
-The family's device remembers the access code in browser localStorage; clear site data to revoke it on that device, or rotate server-side code. No API key goes to the browser. This shared secret is a prototype authentication mechanism, not production authentication.
+The setup code is stored in browser localStorage. The check screen has no password field after provisioning; before provisioning, a family member can use the setup button or open the private URL https://YOUR-DOMAIN/#setup=YOUR-URL-SAFE-SECRET once (fragment is stripped). On iOS standalone Home Screen apps, storage may be separate from Safari: install first, open from Home Screen, and use Set up this device once if needed. Do not send setup links to strangers; they grant access to the AI backend. Clear site data to remove local pairing, or rotate the server-side code to revoke access. No API key goes to the browser. This shared secret is a prototype authentication mechanism, not production authentication.
 
 ## Deploy privately for family
 1. Put this folder in a private Git repository (do not commit credentials), import it in Vercel with framework preset Other. Static files are in public; api/analyze.py is a Python serverless endpoint.
 2. Configure the above environment variables in Vercel. Before enabling live checks, test rate limiting on the API via your host's WAF or a durable rate limiter, restrict access, and set usage alerts/limits in your API project. The app has a request-size limit and a high-entropy access code but no distributed rate limiter. Never publish it widely as-is.
 3. Deploy with HTTPS, verify camera/screenshot upload, both languages, error cases, and screen-reader/voice behavior on both parents' actual phones. Open the deployed URL in Safari and use Share → Add to Home Screen (Open as Web App if shown). On Android use Chrome's install/add to home screen option where available.
-4. Enter the family access code once. Test with non-sensitive synthetic messages first. Do not trust a low-risk result as proof of authenticity.
+4. Install the app first and provision each device once. From the check page, tap Set up this device and enter the family code yourself (or provision using a private setup URL). The password field never appears in ordinary checks. Test with non-sensitive synthetic messages first. Do not trust a low-risk result as proof of authenticity.
 
 ## Safety and privacy
 - App parses text and compressed JPEG uploads in memory; the backend does not fetch submitted links, decode QR codes, or persist submissions.
@@ -36,3 +36,6 @@ The family's device remembers the access code in browser localStorage; clear sit
 Vercel Hobby personal use $0/mo within quotas; OpenAI gpt-6.1-terra $1/million input tokens and $5/million output tokens at standard rates. Illustrative 3,000 input and 700 output tokens/check ~ $0.0065/check, 100 checks ~$0.65, 1,000 checks ~$6.50. Actual image and reasoning tokens vary. Optional custom domain varies by registrar/TLD (~$10–25/year), no database needed currently. Supabase Free later if necessary, Pro from $25/mo. Vercel Pro $20/mo for expanded/commercial hosting, usage may add costs. No paid plan purchased.
 
 Pricing links: https://vercel.com/pricing ; https://supabase.com/pricing ; https://developers.openai.com/api/docs/models/gpt-6.1-terra
+
+## Troubleshooting 503
+Runtime logs report only whether the API key and family code are present and whether the code meets minimum length. No actual credentials or message contents are logged. If OpenAI fails later, the logs include HTTP status or exception type, not sensitive response bodies.
